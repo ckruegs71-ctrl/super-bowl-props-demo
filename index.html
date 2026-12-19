@@ -40,6 +40,11 @@ dialog{border:none;border-radius:18px;width:min(440px,95%);color:inherit}dialog:
 .score td:last-child{color:#adf66f}
 .segments{display:inline-flex}.segments button:first-child{border-radius:10px 0 0 10px}.segments button:last-child{border-radius:0 10px 10px 0}
 .tools button{white-space:normal}
+#tickets .tools input{flex:0 0 72px}
+#tickets .step,#tickets .del{flex:0 0 auto;min-width:44px;padding:9px 12px}
+#tickets .del{background:#ffeaee;color:#a92336;border-color:#f0b4be;font-weight:800}
+#tickets .del:hover{background:#ffd9df}
+#tickets .lim{align-self:center;white-space:nowrap}
 .star{font-size:23px;padding:5px 10px;margin-bottom:10px}
 .star[aria-pressed=true]{background:#fff1cd;color:#854900}
 @media(max-width:550px){.score{padding:12px;font-size:15px}.market{gap:4px;overflow-wrap:anywhere}}
@@ -229,8 +234,8 @@ function tickets(){
   $('#tickets').innerHTML=[...slip].reverse().map(([id,u])=>{
     const p=index.get(id)
     return `<article data-id="${esc(id)}">${label(p)} <b>${price(p)}</b>${warning(p)}
-      <div class="tools"><input type="number" aria-label="Units" min="${data.min}" max="${p.max}" value="${u}">
-      <button>+1</button><button>+2</button><button aria-label="Remove">×</button> Max ${p.max}</div><div class="quote"></div></article>`
+      <div class="tools"><input type="number" inputmode="numeric" aria-label="Units for #${esc(id)}" min="${data.min}" max="${p.max}" value="${Number.isFinite(u)?u:''}">
+      <button class="step" data-step="-1" aria-label="Remove 1 unit from #${esc(id)}">-1</button><button class="step" data-step="1" aria-label="Add 1 unit to #${esc(id)}">+1</button><button class="step" data-step="2" aria-label="Add 2 units to #${esc(id)}">+2</button><button class="del" data-delete aria-label="Delete bet #${esc(id)}">Delete</button><span class="lim">Max ${p.max}</span></div><div class="quote"></div></article>`
   }).join('')||'<p class="muted">Tap a price to add your first pick. Load a saved card with your private code.</p>'
   total()
 }
@@ -239,7 +244,7 @@ function total(){
   let used=0,invalid=false
   for(const el of document.querySelectorAll('#tickets article')){
     const p=index.get(el.dataset.id),u=slip.get(p.id)
-    used+=u
+    used+=Number.isFinite(u)?u:0
     const bad=!Number.isInteger(u)||u<data.min||u>p.max
     invalid ||= bad
     el.querySelector('.quote').innerHTML=bad?'<span class="bad">Enter whole units within the limit.</span>':math(p,u)
@@ -254,15 +259,35 @@ function total(){
   $('#send').disabled=busy||locked()||!used||over||invalid
   $('#load').disabled=busy
 }
+function dropPick(id){
+  slip.delete(id)
+  markets();tickets()
+}
+// Keep the typed text while the field is being edited so clearing it to retype never removes the row mid-edit.
 $('#tickets').oninput=e=>{
-  slip.set(e.target.closest('article').dataset.id,Number(e.target.value))
+  if(e.target.tagName!=='INPUT')return
+  const raw=e.target.value.trim()
+  slip.set(e.target.closest('article').dataset.id,raw===''?NaN:Number(raw))
+  total()
+}
+// Leaving the field at 0 or blank removes that bet cleanly instead of leaving a stuck error.
+$('#tickets').onchange=e=>{
+  if(e.target.tagName!=='INPUT'||busy||locked())return
+  const id=e.target.closest('article').dataset.id
+  const u=slip.get(id)
+  if(!Number.isFinite(u)||u<=0)return dropPick(id)
   total()
 }
 $('#tickets').onclick=e=>{
-  if(e.target.tagName!=='BUTTON'||busy||locked())return
-  const id=e.target.closest('article').dataset.id
-  if(e.target.textContent==='×'){slip.delete(id);markets()}
-  else slip.set(id,slip.get(id)+Number(e.target.textContent))
+  const b=e.target.closest('button')
+  if(!b||busy||locked())return
+  const id=b.closest('article').dataset.id
+  if(b.dataset.delete!=null)return dropPick(id)
+  if(b.dataset.step==null)return
+  const step=Number(b.dataset.step),cur=slip.get(id)
+  const next=(Number.isFinite(cur)?cur:0)+step
+  if(step<0&&next<data.min)return dropPick(id)
+  slip.set(id,next)
   tickets()
 }
 function request(save){
