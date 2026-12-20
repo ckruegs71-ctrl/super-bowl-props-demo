@@ -2,51 +2,59 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Super Bowl Props</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f1f4f8;color:#142338;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-header,.score{background:#101f35;color:white}main,.wrap{max-width:1180px;margin:auto;padding:0 16px}
+:root{--au-navy:#0C2340;--au-navy-deep:#03244D;--au-navy-mid:#132E52;--au-orange:#E87722;--au-orange-hover:#F26522;--au-orange-deep:#DD550C;--au-orange-text:#B8430A;--au-orange-soft:#FFF1E6;--au-danger:#DC2626}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#0C2340;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.score{background:var(--au-navy);color:white}main,.wrap{max-width:1180px;margin:auto;padding:0 16px}
 .row,nav,#filters,.tools{display:flex;align-items:center;gap:9px}.row{justify-content:space-between}
-.brand{font-weight:900;letter-spacing:-1px;font-size:21px;padding:19px 0}.brand i{background:#adf66f;color:#102138;padding:3px 8px;border-radius:7px;margin-right:9px}
-small,.muted{color:#53667e;font-size:13px}header small,.score small{color:#b5c6da}
+.brand{font-weight:900;letter-spacing:-1px;font-size:21px;padding:19px 0}.brand i{background:var(--au-orange);color:var(--au-navy);padding:3px 8px;border-radius:7px;margin-right:9px}
+small,.muted{color:#4b5b70;font-size:13px}header small,.score small{color:#c9d4e3}
 nav,#filters,.scroll{overflow:auto;scrollbar-width:thin}
 button,input,select{font:inherit;border-radius:10px;border:1px solid #d4ddea;background:white;color:inherit;padding:11px;min-width:0}
-button{cursor:pointer;font-weight:650;white-space:nowrap;transition:background .16s}button:hover{background:#e2edff}
-button:disabled{opacity:.5;cursor:default}nav button{border:0;border-radius:0;background:none;color:#bdcadd;border-bottom:3px solid transparent;padding:13px 9px}
-nav button.active,nav button:hover{color:white;border-color:#adf66f;background:#20314a}
+button{cursor:pointer;font-weight:650;white-space:nowrap;transition:background .16s}button:hover{background:var(--au-orange-soft)}
+button:disabled{opacity:.5;cursor:default}nav button{border:0;border-radius:0;background:none;color:#c9d4e3;border-bottom:3px solid transparent;padding:13px 9px}
+nav button.active,nav button:hover{color:white;border-color:var(--au-orange);background:var(--au-navy-mid)}
 h1,h2,h3,p{margin:0 0 12px}h1{font-size:26px;letter-spacing:-1px}h2{font-size:19px}h3{font-size:16px}
 main{padding-top:22px;padding-bottom:130px}#entry{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
-.panel,article,.market{background:white;border:1px solid #dde4ee;border-radius:15px;padding:16px;margin-bottom:10px;box-shadow:0 2px 3px #19324b05}
+.panel,article,.market{background:#fff;border:1px solid #dde3eb;border-radius:15px;padding:16px;margin-bottom:10px;box-shadow:0 2px 3px #19324b05}
 #query{width:100%;padding:14px}#filters{padding:12px 0}nav button,#filters button{flex:0 0 auto;flex-shrink:0;min-width:auto;display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;overflow:visible}
 #filters button{border-radius:28px;font-size:13px;padding:8px 16px}
-.active,#filters .active{background:#192d47;color:white}.market{white-space:normal;text-align:left;width:100%;font-weight:500;gap:15px}
-.market strong,article strong{display:block;margin:4px 0}.price{background:#ebf2ff;color:#164fbe;border-radius:9px;padding:12px;min-width:82px;text-align:center;font-weight:800}
-.chosen{border-color:#2560d7;background:#f7faff}.chosen .price,.primary{background:#2058cd;color:white}.primary:hover{background:#1346ac}
-.warn,.badge{display:inline-block;background:#fff1cd;color:#824407;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700}
+.active,#filters .active{background:var(--au-navy);color:#fff;border-color:var(--au-navy)}.market{white-space:normal;text-align:left;width:100%;font-weight:500;gap:15px}
+.market strong,article strong{display:block;margin:4px 0}.price{background:var(--au-orange-soft);color:var(--au-orange-text);border-radius:9px;padding:12px;min-width:82px;text-align:center;font-weight:800}
+.chosen{border-color:var(--au-orange);background:#fffaf5}.chosen .price,.primary{background:var(--au-orange);color:var(--au-navy)}.primary{font-weight:800}.primary:hover{background:var(--au-orange-hover)}.primary:disabled:hover{background:var(--au-orange)}
+.warn,.badge{display:inline-block;background:#fff1cd;color:#7a3f06;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700}
 .Win,.done{color:#006844;background:#def8eb}.Loss,.bad{color:#a92336;background:#ffeaee}.Push{color:#44546a;background:#edf1f7}
-aside{position:fixed;bottom:0;left:0;right:0;background:white;box-shadow:0 0 24px #13294122;border-radius:18px 18px 0 0;padding:14px;max-height:83dvh;display:flex;flex-direction:column}
-#meter{width:100%;border:0;background:#101f35;color:white;text-align:left}progress{width:100%;accent-color:#95e756;height:10px;display:block;margin-top:6px}
+aside{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 0 24px #0c234033;border-radius:18px 18px 0 0;padding:14px;max-height:83dvh;display:flex;flex-direction:column}
+#meter{width:100%;border:0;background:var(--au-navy);color:#fff;text-align:left}#meter:hover{background:var(--au-navy-mid)}progress{width:100%;accent-color:#E87722;background:var(--au-navy-mid);border-radius:6px;overflow:hidden}progress::-webkit-progress-bar{background:var(--au-navy-mid)}progress::-webkit-progress-value{background:var(--au-orange)}progress::-moz-progress-bar{background:var(--au-orange)}height:10px;display:block;margin-top:6px}
 aside,#drawer{overflow-x:hidden;max-width:100%}
-#drawer{display:none;overflow-y:auto}#drawer>div:first-child,#meter{flex-shrink:0}
-#tickets{overflow-wrap:anywhere}#tickets .tools>*{flex-shrink:0}
-.open #drawer{display:block}#tickets article{padding:12px;margin:8px 0}.tools input{width:72px}.tools{margin:10px 0;flex-wrap:wrap}
+#drawer{display:none;flex-direction:column;overflow:hidden;min-height:0;flex:1 1 auto}#drawer>div:first-child,#meter,.slipfoot{flex-shrink:0}
+#tickets{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;overflow-wrap:anywhere}#tickets .tools>*{flex-shrink:0}
+.open #drawer{display:flex}
+.slipfoot{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;padding-bottom:max(4px,env(safe-area-inset-bottom));border-top:1px solid #dde3eb;background:#fff}
+#footused{flex:1 1 auto;min-width:0;font-weight:700;font-size:14px;color:var(--au-navy)}
+#send2{flex:0 0 auto;padding:12px 18px}
+#slipback{position:fixed;inset:0;z-index:40;background:#0c234099;touch-action:none;overscroll-behavior:none}
+aside{z-index:41}
+body.slip-locked{overflow:hidden;overscroll-behavior:none}#tickets article{padding:12px;margin:8px 0}.tools input{width:72px}.tools{margin:10px 0;flex-wrap:wrap}
 #code{flex:1 1 0;min-width:0}#load{flex:0 0 auto;flex-shrink:0;white-space:nowrap;padding:11px 14px}#send{width:100%;margin-top:10px}.score{border-radius:15px;padding:20px;margin-bottom:18px;font-size:19px;font-weight:bold}
 table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:12px;border-bottom:1px solid #e3eaf2}th{font-size:13px;color:#50657b}
-dialog{border:none;border-radius:18px;width:min(440px,95%);color:inherit}dialog::backdrop{background:#06162999}
-[hidden]{display:none!important}#clock{font-weight:700;color:#adf66f;font-size:13px;text-align:right}
-@media(min-width:850px){#entry{grid-template-columns:minmax(0,1fr) 365px}aside{position:sticky;top:15px;align-self:start;border-radius:16px;max-height:95vh}#drawer,.open #drawer{display:flex;flex-direction:column;min-height:0}#tickets{overflow-y:auto;overflow-x:hidden;min-height:0}#expand{display:none}h1{font-size:32px}.panel{padding:24px}}
+dialog{border:none;border-radius:18px;width:min(440px,95%);color:inherit}dialog::backdrop{background:#0c234099}
+[hidden]{display:none!important}#clock{font-weight:700;color:var(--au-orange);font-size:13px;text-align:right}
+@media(max-width:849px){aside.open{height:90dvh;max-height:90dvh;overflow:hidden}.slipfoot{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
+@media(min-width:850px){#entry{grid-template-columns:minmax(0,1fr) 365px}aside{position:sticky;top:15px;align-self:start;border-radius:16px;max-height:95vh;overflow:hidden}#drawer,.open #drawer{display:flex;flex-direction:column;min-height:0}#tickets{overflow-y:auto;overflow-x:hidden;min-height:0}#expand{display:none}#slipback{display:none!important}h1{font-size:32px}.panel{padding:24px}}
 @media(max-width:550px){.brand{font-size:16px}.brand i{display:none}.market{padding:12px}.price{min-width:70px;padding:10px 6px}nav{gap:0}nav button{font-size:13px}}
 .score .panel{background:transparent;border:0;padding:0;margin:8px 0 0}
-.score th,.score td{text-align:right;padding:9px 4px;border-color:#344862}
-.score th{color:#bdcadd}.score :is(th,td):first-child{text-align:left}
-.score td:last-child{color:#adf66f}
+.score th,.score td{text-align:right;padding:9px 4px;border-color:#2b4366}
+.score th{color:#c9d4e3}.score :is(th,td):first-child{text-align:left}
+.score td:last-child{color:var(--au-orange)}
 .segments{display:inline-flex}.segments button:first-child{border-radius:10px 0 0 10px}.segments button:last-child{border-radius:0 10px 10px 0}
 .tools button{white-space:normal}
 #tickets .tools input{flex:0 0 72px}
 #tickets .step,#tickets .del{flex:0 0 auto;min-width:44px;padding:9px 12px}
-#tickets .del{background:#ffeaee;color:#a92336;border-color:#f0b4be;font-weight:800}
-#tickets .del:hover{background:#ffd9df}
+#tickets .del{background:#ffeaee;color:var(--au-danger);border-color:#f0b4be;font-weight:800}
+#tickets .del:hover{background:#DC2626;color:#fff;border-color:#DC2626}
 #tickets .lim{align-self:center;white-space:nowrap}
 .star{font-size:23px;padding:5px 10px;margin-bottom:10px}
-.star[aria-pressed=true]{background:#fff1cd;color:#854900}
+.star[aria-pressed=true]{background:var(--au-orange-soft);color:var(--au-orange-text)}
 @media(max-width:550px){.score{padding:12px;font-size:15px}.market{gap:4px;overflow-wrap:anywhere}}
 </style></head>
 <body><header><div class="wrap"><div class="row"><div class="brand"><i>SB</i>Super Bowl Props <span id="season"></span></div><div id="clock"></div></div><nav></nav></div></header>
@@ -54,10 +62,10 @@ dialog{border:none;border-radius:18px;width:min(440px,95%);color:inherit}dialog:
 <section id="entry" hidden><div><small id="match"></small><h1>Enter Picks</h1>
 <input type="search" id="query" placeholder="Search Bet_ID, player, team or market" aria-label="Search props">
 <div id="filters"></div><small id="sync" role="status"></small><p class="muted" id="count"></p><div id="markets"></div></div>
-<aside><button id="meter"><span class="row"><b id="slip"></b><span id="expand">↕</span></span><progress id="bar"></progress></button>
+<aside><button id="meter" aria-controls="drawer" aria-expanded="false"><span class="row"><b id="slip"></b><span id="expand">↕</span></span><progress id="bar"></progress></button>
 <div id="drawer"><div><p id="used" role="status"></p>
 <div class="row"><input id="code" type="password" autocomplete="off" placeholder="Private entry code" aria-label="Private entry code"><button id="load">Load card</button></div>
-<button class="primary" id="send">Submit picks</button></div><div id="tickets"></div></div></aside></section>
+<button class="primary" id="send">Submit picks</button></div><div id="tickets"></div><div class="slipfoot" id="slipfoot"><span id="footused" role="status">0 / 60 units · 0 bets</span><button class="primary" id="send2">Submit picks</button></div></div></aside><div id="slipback" hidden aria-hidden="true"></div></section>
 <section id="page"></section></main>
 <dialog><div id="message"></div><button onclick="this.parentNode.close()">Close</button></dialog>
 <script>
@@ -89,6 +97,7 @@ function tick(){
   if($('#wait')) $('#wait').textContent=countdown(data.revealAt)
   if(locked()){
     $('#send').disabled=true
+    $('#send2').disabled=true
     $('#tickets').inert=true
   }
 }
@@ -111,6 +120,7 @@ function show(i){
   tab=i
   $('nav').innerHTML=tabs.map((t,j)=>`<button class="${j===i?'active':''}" onclick="show(${j})">${t}</button>`).join('')
   $('nav .active').scrollIntoView({block:'nearest',inline:'nearest'})
+  if($('aside'))setSlip(false)
   window.scrollTo(0,0)
   $('#entry').hidden=i!==0
   $('#page').innerHTML=i?'<h1>'+tabs[i]+'</h1>'+[null,board,everyone,rules,example][i]():''
@@ -224,7 +234,39 @@ $('#markets').onclick=e=>{
   else {slip.set(id,data.min);$('#tickets').scrollTop=0}
   markets();tickets()
 }
-$('#meter').onclick=()=>$('aside').classList.toggle('open')
+// Mobile bet slip: lock the Enter Picks page behind the open slip and restore the exact scroll position on close.
+const slipMedia=window.matchMedia?window.matchMedia('(max-width:849px)'):{matches:false,addEventListener(){}}
+let slipScrollY=0,slipLocked=false
+function lockPage(){
+  if(slipLocked)return
+  slipScrollY=window.scrollY
+  const b=document.body.style
+  b.position='fixed';b.top=-slipScrollY+'px';b.left='0';b.right='0';b.width='100%';b.overflow='hidden'
+  document.body.classList.add('slip-locked')
+  slipLocked=true
+}
+function unlockPage(){
+  if(!slipLocked)return
+  const b=document.body.style
+  b.position='';b.top='';b.left='';b.right='';b.width='';b.overflow=''
+  document.body.classList.remove('slip-locked')
+  slipLocked=false
+  window.scrollTo(0,slipScrollY)
+}
+function setSlip(open){
+  if(!$('aside').classList)return
+  const mobile=slipMedia.matches&&tab===0
+  $('aside').classList.toggle('open',open)
+  $('#slipback').hidden=!(open&&mobile)
+  if($('#meter').setAttribute)$('#meter').setAttribute('aria-expanded',String(open))
+  if(open&&mobile)lockPage()
+  else unlockPage()
+}
+$('#meter').onclick=()=>setSlip(!$('aside').classList.contains('open'))
+$('#slipback').onclick=()=>setSlip(false)
+if($('#slipback').addEventListener)$('#slipback').addEventListener('touchmove',e=>e.preventDefault(),{passive:false})
+if(document.addEventListener)document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('aside').classList.contains('open')&&slipMedia.matches)setSlip(false)})
+if(slipMedia.addEventListener)slipMedia.addEventListener('change',()=>{if(!slipMedia.matches||tab!==0)setSlip(false)})
 function math(p,u){
   const raw=p.odds>0?u*p.odds/100:u*100/Math.abs(p.odds)
   return `Raw ${num(raw)} · <b>To win ${num(Math.min(data.cap,raw))}</b>`
@@ -257,6 +299,8 @@ function total(){
   $('#bar').max=data.max
   $('#bar').value=used
   $('#send').disabled=busy||locked()||!used||over||invalid
+  $('#send2').disabled=$('#send').disabled
+  $('#footused').textContent=used+' / '+data.max+' units · '+slip.size+(slip.size===1?' bet':' bets')+(over?' · Over limit':full?' · Complete':'')
   $('#load').disabled=busy
 }
 function dropPick(id){
@@ -325,6 +369,7 @@ function request(save){
   else run.getBootstrap(code)
 }
 $('#send').onclick=()=>request(true)
+$('#send2').onclick=()=>request(true)
 $('#load').onclick=()=>request(false)
 function table(headers,rows){
   const tr=(r,t)=>'<tr>'+r.map(x=>'<'+t+'>'+esc(x)+'</'+t+'>').join('')+'</tr>'
